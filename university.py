@@ -175,3 +175,66 @@ class University:
 
         except (AttributeError, TypeError) as e:
             print(f"Error: {e}")
+
+    def findStudent(self):
+        try:
+            studentID = self.getText("Enter student ID: ")
+
+            student = None
+
+            for s in self.students:
+                if s.studentID == studentID:
+                    student = s
+                    break
+
+            if student is None:
+                raise ValueError("Student not found!")
+
+            print(student)
+            return student
+
+        except ValueError as e:
+            print(f"Error: {e}")
+            return None
+
+    def findTeacher(self):
+        try:
+            teacherID = self.getText("Enter teacher ID: ")
+
+            teacher = None
+
+            for t in self.teachers:
+                if t.teacherID == teacherID:
+                    teacher = t
+                    break
+
+            if teacher is None:
+                raise ValueError("Teacher not found!")
+
+            print(teacher)
+            return teacher
+
+        except ValueError as e:
+            print(f"Error: {e}")
+            return None
+
+    def findCourse(self):
+        try:
+            courseID = self.getText("Enter course ID: ")
+
+            course = None
+
+            for c in self.courses:
+                if c.courseID == courseID:
+                    course = c
+                    break
+                      
+            if course is None:
+                raise ValueError("Course not found!")
+
+            print(course)
+            return course
+
+        except ValueError as e:
+            print(f"Error: {e}")
+            return None
