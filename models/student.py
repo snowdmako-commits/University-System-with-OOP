@@ -25,3 +25,30 @@ class Student(Person):
 
         except ValueError:
             print("Invalid grade! Enter a number.")
+
+    @property
+    def grades(self):
+        return self.__grades.copy()
+
+    def getAverage(self):
+        try:
+            if len(self.__grades) == 0:
+                return 0
+
+            return sum(self.__grades) / len(self.__grades)
+
+        except (TypeError, ZeroDivisionError):
+            return 0
+
+    def __str__(self):
+        return (
+            f"ID: {self.studentID}"
+            f"{super().__str__()}"
+            f"\nScholarship: {self.scholarship}"
+            f"\nGrades: {self.__grades}"
+            f"\nAverage: {self.getAverage():.2f}"
+        )
+
+    @classmethod
+    def getStudentCount(cls):
+        return cls.studentCount
