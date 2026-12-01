@@ -54,3 +54,79 @@ class University:
 
             except ValueError:
                 print("Please enter a valid number!")
+
+    def addStudent(self):
+        try:
+            name = self.getText("Enter name: ")
+            surname = self.getText("Enter surname: ")
+            age = self.getInt("Enter age: ")
+            studentID = self.getText("Enter student ID: ")
+            scholarship = self.getFloat("Enter scholarship: ")
+
+            if any(s.studentID == studentID for s in self.students):
+                raise ValueError("Student ID already exists!")
+
+            student = Student(name, surname, age, studentID, scholarship)
+            self.students.append(student)
+            print("Student added successfully.")
+
+        except (ValueError, TypeError) as e:
+            print(f"Error: {e}")
+
+    def addTeacher(self):
+        try:
+            name = self.getText("Enter name: ")
+            surname = self.getText("Enter surname: ")
+            age = self.getInt("Enter age: ")
+            teacherID = self.getText("Enter teacher ID: ")
+            salary = self.getFloat("Enter salary: ")
+
+            if salary <= 0:
+                raise ValueError("Salary must be greater than 0!")
+
+            for teacher in self.teachers:
+                  if teacher.teacherID == teacherID:
+                      raise ValueError("Teacher ID already exists!")
+
+            teacher = Teacher(name, surname, age, teacherID, salary)
+            self.teachers.append(teacher)
+            print("Teacher added successfully.")
+
+        except (ValueError, TypeError) as e:
+            print(f"Error: {e}")
+
+    def addCourse(self):
+        try:
+            if not self.teachers:
+                print("Add a teacher first!")
+                return
+
+            courseID = self.getText("Enter course ID: ")
+            title = self.getText("Enter course title: ")
+
+            for teacher in self.teachers:
+                if teacher.teacherID == teacherID:
+                    raise ValueError("Teacher ID already exists!")
+
+            self.showTeachers()
+            teacherID = self.getText("Enter teacher ID: ")
+
+            teacher = None
+
+            for t in self.teachers:
+                if t.teacherID == teacherID:
+                    teacher = t
+                    break
+
+            if teacher is None:
+                raise ValueError("Teacher not found!")
+
+            course = Course(courseID, title, teacher)
+
+            self.courses.append(course)
+            teacher.addCourse(course)
+
+            print("Course added successfully.")
+
+        except (ValueError, TypeError) as e:
+            print(f"Error: {e}")
