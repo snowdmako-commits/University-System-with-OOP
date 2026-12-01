@@ -30,4 +30,25 @@ class Teacher(Person):
         except (ValueError, TypeError) as e:
             print(f"Error: {e}")
 
+    def addCourse(self, course):
+        try:
+            if course not in self.courses:
+                self.courses.append(course)
+                print("Course added to teacher successfully.")
+            else:
+                print("Teacher already has this course.")
 
+        except AttributeError:
+            print("Invalid course!")
+
+    def __str__(self):
+        return (
+            f"Teacher ID: {self.teacherID}"
+            f"{super().__str__()}"
+            f"\nSalary: {self.salary}"
+            f"\nCourses: {len(self.courses)}"
+        )
+
+    @classmethod
+    def getTeacherCount(cls):
+        return cls.teacherCount
