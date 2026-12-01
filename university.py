@@ -296,4 +296,34 @@ class University:
         except (AttributeError, TypeError) as e:
             print(f"Error: {e}")
 
+    def removeStudent(self):
+        try:
+            studentID = self.getText("Enter student ID: ")
+
+            student = None
+            
+            for s in self.students:
+                if s.studentID == studentID:
+                    student = s
+                    break
+
+            if student is None:
+                raise ValueError("Student not found!")
+
+            for course in self.courses:
+                if student in course.students:
+                    course.removeStudent(student)
+
+            for enrollment in self.enrollments.copy():
+                if enrollment.student == student:
+                    self.enrollments.remove(enrollment)
+
+            self.students.remove(student)
+            Student.studentCount -= 1
+
+            print("Student removed successfully.")
+
+        except ValueError as e:
+            print(f"Error: {e}")
+
     
