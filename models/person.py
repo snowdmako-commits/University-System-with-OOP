@@ -1,4 +1,3 @@
-
 class Person:
 
     def __init__(self, name, surname, age):
@@ -12,3 +11,4 @@ class Person:
             f"\nSurname: {self.surname}"
             f"\nAge: {self.age}"
         )
+

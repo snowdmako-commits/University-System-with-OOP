@@ -1,5 +1,6 @@
 from university import University
 
+
 def main():
 
     university = University("My University")

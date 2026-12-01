@@ -12,7 +12,7 @@ class University:
         self.teachers = []
         self.courses = []
         self.enrollments = []
-      
+
     @staticmethod
     def getText(message):
         while True:
@@ -55,6 +55,9 @@ class University:
             except ValueError:
                 print("Please enter a valid number!")
 
+
+
+
     def addStudent(self):
         try:
             name = self.getText("Enter name: ")
@@ -63,15 +66,20 @@ class University:
             studentID = self.getText("Enter student ID: ")
             scholarship = self.getFloat("Enter scholarship: ")
 
-            if any(s.studentID == studentID for s in self.students):
-                raise ValueError("Student ID already exists!")
+            for student in self.students:
+                if student.studentID == studentID:
+                    raise ValueError("Student ID already exists!")
 
             student = Student(name, surname, age, studentID, scholarship)
             self.students.append(student)
+
             print("Student added successfully.")
 
         except (ValueError, TypeError) as e:
             print(f"Error: {e}")
+
+
+
 
     def addTeacher(self):
         try:
@@ -85,55 +93,63 @@ class University:
                 raise ValueError("Salary must be greater than 0!")
 
             for teacher in self.teachers:
-                  if teacher.teacherID == teacherID:
-                      raise ValueError("Teacher ID already exists!")
+                if teacher.teacherID == teacherID:
+                    raise ValueError("Teacher ID already exists!")
 
             teacher = Teacher(name, surname, age, teacherID, salary)
             self.teachers.append(teacher)
+
             print("Teacher added successfully.")
 
         except (ValueError, TypeError) as e:
             print(f"Error: {e}")
 
+
+
+
     def addCourse(self):
         try:
-            if not self.teachers:
+            if len(self.teachers) == 0:
                 print("Add a teacher first!")
                 return
 
             courseID = self.getText("Enter course ID: ")
             title = self.getText("Enter course title: ")
 
-            for teacher in self.teachers:
-                if teacher.teacherID == teacherID:
-                    raise ValueError("Teacher ID already exists!")
+            for course in self.courses:
+                if course.courseID == courseID:
+                    raise ValueError("Course ID already exists!")
 
             self.showTeachers()
+
             teacherID = self.getText("Enter teacher ID: ")
 
-            teacher = None
+            selectedTeacher = None
 
-            for t in self.teachers:
-                if t.teacherID == teacherID:
-                    teacher = t
+            for teacher in self.teachers:
+                if teacher.teacherID == teacherID:
+                    selectedTeacher = teacher
                     break
 
-            if teacher is None:
+            if selectedTeacher is None:
                 raise ValueError("Teacher not found!")
 
-            course = Course(courseID, title, teacher)
+            course = Course(courseID,title,selectedTeacher)
 
             self.courses.append(course)
-            teacher.addCourse(course)
+            selectedTeacher.addCourse(course)
 
             print("Course added successfully.")
 
         except (ValueError, TypeError) as e:
             print(f"Error: {e}")
 
+
+
+
     def showStudents(self):
         try:
-            if not self.students:
+            if len(self.students) == 0:
                 print("Student list is empty!")
                 return
 
@@ -146,9 +162,12 @@ class University:
         except (AttributeError, TypeError) as e:
             print(f"Error: {e}")
 
+
+
+
     def showTeachers(self):
         try:
-            if not self.teachers:
+            if len(self.teachers) == 0:
                 print("Teacher list is empty!")
                 return
 
@@ -161,9 +180,12 @@ class University:
         except (AttributeError, TypeError) as e:
             print(f"Error: {e}")
 
+
+
+
     def showCourses(self):
         try:
-            if not self.courses:
+            if len(self.courses) == 0:
                 print("Course list is empty!")
                 return
 
@@ -176,104 +198,124 @@ class University:
         except (AttributeError, TypeError) as e:
             print(f"Error: {e}")
 
+
+
+
     def findStudent(self):
         try:
             studentID = self.getText("Enter student ID: ")
 
-            student = None
+            foundStudent = None
 
-            for s in self.students:
-                if s.studentID == studentID:
-                    student = s
+            for student in self.students:
+                if student.studentID == studentID:
+                    foundStudent = student
                     break
 
-            if student is None:
+            if foundStudent is None:
                 raise ValueError("Student not found!")
 
-            print(student)
-            return student
+            print(foundStudent)
+            return foundStudent
 
         except ValueError as e:
             print(f"Error: {e}")
             return None
+
+
+
 
     def findTeacher(self):
         try:
             teacherID = self.getText("Enter teacher ID: ")
 
-            teacher = None
+            foundTeacher = None
 
-            for t in self.teachers:
-                if t.teacherID == teacherID:
-                    teacher = t
+            for teacher in self.teachers:
+                if teacher.teacherID == teacherID:
+                    foundTeacher = teacher
                     break
 
-            if teacher is None:
+            if foundTeacher is None:
                 raise ValueError("Teacher not found!")
 
-            print(teacher)
-            return teacher
+            print(foundTeacher)
+            return foundTeacher
 
         except ValueError as e:
             print(f"Error: {e}")
             return None
+
+
+
 
     def findCourse(self):
         try:
             courseID = self.getText("Enter course ID: ")
 
-            course = None
+            foundCourse = None
 
-            for c in self.courses:
-                if c.courseID == courseID:
-                    course = c
+            for course in self.courses:
+                if course.courseID == courseID:
+                    foundCourse = course
                     break
-                      
-            if course is None:
+
+            if foundCourse is None:
                 raise ValueError("Course not found!")
 
-            print(course)
-            return course
+            print(foundCourse)
+            return foundCourse
 
         except ValueError as e:
             print(f"Error: {e}")
             return None
 
+
+
+
     def enrollStudent(self):
         try:
-            if not self.students or not self.courses:
-                print("You need students and courses first!")
+            if len(self.students) == 0:
+                print("Add a student first!")
+                return
+
+            if len(self.courses) == 0:
+                print("Add a course first!")
                 return
 
             studentID = self.getText("Enter student ID: ")
             courseID = self.getText("Enter course ID: ")
 
-            student = None
+            selectedStudent = None
+            selectedCourse = None
 
-            for s in self.students:
-                if s.studentID == studentID:
-                    student = s
+            for student in self.students:
+                if student.studentID == studentID:
+                    selectedStudent = student
                     break
 
-            course = None
-                
-            for c in self.courses:
-                if c.courseID == courseID:
-                    course = c
+            for course in self.courses:
+                if course.courseID == courseID:
+                    selectedCourse = course
                     break
 
-            if student is None:
+            if selectedStudent is None:
                 raise ValueError("Student not found!")
 
-            if course is None:
+            if selectedCourse is None:
                 raise ValueError("Course not found!")
 
-            if student in course.students:
-                raise ValueError("Student already enrolled!")
+            for enrollment in self.enrollments:
+                if (
+                    enrollment.student == selectedStudent
+                    and enrollment.course == selectedCourse
+                ):
+                    raise ValueError("Student already enrolled!")
 
-            course.addStudent(student)
+            selectedCourse.addStudent(selectedStudent)
 
-            enrollment = Enrollment(student, course)
+            enrollment = Enrollment(selectedStudent,selectedCourse)
+
             self.enrollments.append(enrollment)
 
             print("Enrollment created successfully.")
@@ -281,9 +323,12 @@ class University:
         except (ValueError, TypeError) as e:
             print(f"Error: {e}")
 
+
+
+
     def showEnrollments(self):
         try:
-            if not self.enrollments:
+            if len(self.enrollments) == 0:
                 print("Enrollment list is empty!")
                 return
 
@@ -296,29 +341,33 @@ class University:
         except (AttributeError, TypeError) as e:
             print(f"Error: {e}")
 
+
+
+
     def removeStudent(self):
         try:
             studentID = self.getText("Enter student ID: ")
 
-            student = None
-            
-            for s in self.students:
-                if s.studentID == studentID:
-                    student = s
+            foundStudent = None
+
+            for student in self.students:
+                if student.studentID == studentID:
+                    foundStudent = student
                     break
 
-            if student is None:
+            if foundStudent is None:
                 raise ValueError("Student not found!")
 
             for course in self.courses:
-                if student in course.students:
-                    course.removeStudent(student)
+                if foundStudent in course.students:
+                    course.removeStudent(foundStudent)
 
             for enrollment in self.enrollments.copy():
-                if enrollment.student == student:
+                if enrollment.student == foundStudent:
                     self.enrollments.remove(enrollment)
 
-            self.students.remove(student)
+            self.students.remove(foundStudent)
+
             Student.studentCount -= 1
 
             print("Student removed successfully.")
@@ -326,4 +375,12 @@ class University:
         except ValueError as e:
             print(f"Error: {e}")
 
-    
+
+
+
+    def showCounts(self):
+        print("\n===== UNIVERSITY STATISTICS =====")
+        print(f"Total Students: {Student.getStudentCount()}")
+        print(f"Total Teachers: {Teacher.getTeacherCount()}")       
+        print(f"Total Courses: {len(self.courses)}")
+        print(f"Total Enrollments: {len(self.enrollments)}")

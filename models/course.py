@@ -1,5 +1,6 @@
 from dataclasses import dataclass, field
 
+
 @dataclass
 class Course:
 
@@ -10,22 +11,24 @@ class Course:
 
     def addStudent(self, student):
         try:
-            if student not in self.students:
-                self.students.append(student)
-                print("Student enrolled in course successfully.")
-            else:
-                print("Student is already enrolled.")
+            for s in self.students:
+                if s.studentID == student.studentID:
+                    print("Student already enrolled.")
+                    return
 
-        except AttributeError:
-            print("Invalid student!")
+            self.students.append(student)
+            print("Student added to course successfully.")
+
+        except AttributeError as e:
+            print(f"Error: {e}")
 
     def removeStudent(self, student):
         try:
             if student in self.students:
                 self.students.remove(student)
-                print("Student removed from course successfully.")
+                print("Student removed from course.")
             else:
-                print("Student not found in this course.")
+                print("Student not found in course.")
 
         except ValueError as e:
             print(f"Error: {e}")

@@ -1,5 +1,6 @@
 from models.person import Person
 
+
 class Teacher(Person):
 
     teacherCount = 0
@@ -8,7 +9,9 @@ class Teacher(Person):
         super().__init__(name, surname, age)
 
         self.teacherID = teacherID
-        self._salary = salary
+        self._salary = 0
+        self.salary = salary
+
         self.courses = []
 
         Teacher.teacherCount += 1
@@ -23,27 +26,29 @@ class Teacher(Person):
             value = float(value)
 
             if value <= 0:
-                raise ValueError("Salary must be greater than 0.")
+                raise ValueError("Salary must be greater than 0!")
 
             self._salary = value
 
         except (ValueError, TypeError) as e:
-            print(f"Error: {e}")
+            raise ValueError(f"Invalid salary: {e}")
 
     def addCourse(self, course):
         try:
-            if course not in self.courses:
-                self.courses.append(course)
-                print("Course added to teacher successfully.")
-            else:
-                print("Teacher already has this course.")
+            for c in self.courses:
+                if c.courseID == course.courseID:
+                    print("Teacher already has this course.")
+                    return
 
-        except AttributeError:
-            print("Invalid course!")
+            self.courses.append(course)
+            print("Course added to teacher successfully.")
+
+        except AttributeError as e:
+            print(f"Error: {e}")
 
     def __str__(self):
         return (
-            f"Teacher ID: {self.teacherID}"
+            f"\nTeacher ID: {self.teacherID}"
             f"{super().__str__()}"
             f"\nSalary: {self.salary}"
             f"\nCourses: {len(self.courses)}"

@@ -1,5 +1,6 @@
 from models.person import Person
 
+
 class Student(Person):
 
     studentCount = 0
@@ -8,10 +9,29 @@ class Student(Person):
         super().__init__(name, surname, age)
 
         self.studentID = studentID
+        self._scholarship = 0
         self.scholarship = scholarship
+
         self.__grades = []
 
         Student.studentCount += 1
+
+    @property
+    def scholarship(self):
+        return self._scholarship
+
+    @scholarship.setter
+    def scholarship(self, value):
+        try:
+            value = float(value)
+
+            if value < 0:
+                raise ValueError("Scholarship cannot be negative!")
+
+            self._scholarship = value
+
+        except (ValueError, TypeError) as e:
+            raise ValueError(f"Invalid scholarship: {e}")
 
     def addGrade(self, grade):
         try:
@@ -21,10 +41,10 @@ class Student(Person):
                 self.__grades.append(grade)
                 print("Grade added successfully.")
             else:
-                print("Grade must be between 0 and 100.")
+                raise ValueError("Grade must be between 0 and 100!")
 
-        except ValueError:
-            print("Invalid grade! Enter a number.")
+        except (ValueError, TypeError) as e:
+            print(f"Error: {e}")
 
     @property
     def grades(self):
@@ -37,12 +57,13 @@ class Student(Person):
 
             return sum(self.__grades) / len(self.__grades)
 
-        except (TypeError, ZeroDivisionError):
+        except (ValueError, TypeError, ZeroDivisionError) as e:
+            print(f"Error: {e}")
             return 0
 
     def __str__(self):
         return (
-            f"ID: {self.studentID}"
+            f"\nStudent ID: {self.studentID}"
             f"{super().__str__()}"
             f"\nScholarship: {self.scholarship}"
             f"\nGrades: {self.__grades}"
