@@ -130,3 +130,48 @@ class University:
 
         except (ValueError, TypeError) as e:
             print(f"Error: {e}")
+
+    def showStudents(self):
+        try:
+            if not self.students:
+                print("Student list is empty!")
+                return
+
+            print("\n===== STUDENTS =====")
+
+            for student in self.students:
+                print(student)
+                print("-" * 30)
+
+        except (AttributeError, TypeError) as e:
+            print(f"Error: {e}")
+
+    def showTeachers(self):
+        try:
+            if not self.teachers:
+                print("Teacher list is empty!")
+                return
+
+            print("\n===== TEACHERS =====")
+
+            for teacher in self.teachers:
+                print(teacher)
+                print("-" * 30)
+
+        except (AttributeError, TypeError) as e:
+            print(f"Error: {e}")
+
+    def showCourses(self):
+        try:
+            if not self.courses:
+                print("Course list is empty!")
+                return
+
+            print("\n===== COURSES =====")
+
+            for course in self.courses:
+                print(course)
+                print("-" * 30)
+
+        except (AttributeError, TypeError) as e:
+            print(f"Error: {e}")
